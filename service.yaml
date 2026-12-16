@@ -1,28 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  creationTimestamp: 
-  labels:
-    app: my-nginx-20261216
   name: my-nginx-20261216
   namespace: default
-  resourceVersion: 
-  uid: 
+  labels:
+    app: my-nginx-20261216
 spec:
-  allocateLoadBalancerNodePorts: true
-  clusterIP: 
-  clusterIPs: 
-  externalTrafficPolicy: Cluster
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
-  ports:
-  - nodePort: 32668
-    port: 9999
-    protocol: TCP
-    targetPort: 80
+  type: LoadBalancer
   selector:
     app: my-nginx-20261216
-  sessionAffinity: None
-  type: LoadBalancer
+  ports:
+    - port: 9999
+      targetPort: 80
+      protocol: TCP
