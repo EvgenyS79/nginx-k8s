@@ -6,7 +6,7 @@ metadata:
   labels:
     app: my-nginx-20261216
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: my-nginx-20261216
